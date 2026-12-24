@@ -1,5 +1,7 @@
 # folio-js
 
+**Live playground:** [https://shemsouthere.github.io/folio-js/](https://shemsouthere.github.io/folio-js/)
+
 TypeScript SDK and React UI pickers for [FOLIO](https://openlegalstandard.org) — the Federated Open Legal Information Ontology.
 
 Web developers building legal apps — a client intake portal, a case-management dashboard, a contract tracker — usually invent their own labels for the same idea: `"M&A"`, `"Mergers & Acquisitions"`, `"Corporate - M&A"`. Those strings look harmless in one product. They stop data from moving cleanly between websites, firms, and tools.
@@ -129,6 +131,8 @@ pnpm dev          # demo at http://127.0.0.1:5173
 ```
 
 The demo is a developer playground against the live public API: client intake with semantic search, a taxonomy explorer, component examples, locale switching, and light/dark themes. Import `@folio-ontology/react/styles.css` for the default shadcn-style picker theme.
+
+The playground is published to GitHub Pages at [https://shemsouthere.github.io/folio-js/](https://shemsouthere.github.io/folio-js/). Pushes to `main` rebuild and redeploy it automatically.
 
 ## Attribution
 
