@@ -1,0 +1,188 @@
+/* Optional default styles for @folio-js/react. Components are unstyled without this file. */
+
+.folio-picker,
+.folio-tree,
+.folio-badge,
+.folio-connections {
+  font: inherit;
+  color: inherit;
+}
+
+.folio-picker {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.folio-picker__control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.folio-picker__input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #c9c1b2;
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  background: #fffdf8;
+  color: inherit;
+}
+
+.folio-picker__input:focus {
+  outline: 2px solid #8a4b2f;
+  outline-offset: 1px;
+}
+
+.folio-picker__clear {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.folio-picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  border: 1px solid #d9d0c1;
+  border-radius: 0.65rem;
+  background: #fffdf8;
+  max-height: 18rem;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgb(40 28 16 / 8%);
+}
+
+.folio-picker__option {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.folio-picker__option[data-active="true"],
+.folio-picker__option:hover {
+  background: #f3eadc;
+}
+
+.folio-picker__label {
+  font-weight: 650;
+}
+
+.folio-picker__definition,
+.folio-picker__synonyms,
+.folio-picker__expansions,
+.folio-picker__status,
+.folio-tree__definition,
+.folio-tree__status,
+.folio-connections__status {
+  color: #5c5348;
+  font-size: 0.9rem;
+}
+
+.folio-picker__synonyms {
+  font-size: 0.8rem;
+}
+
+.folio-tree__breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.folio-tree__crumb,
+.folio-tree__label,
+.folio-connections button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.folio-tree__list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0.9rem;
+}
+
+.folio-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.folio-tree__row[data-selected="true"] .folio-tree__label {
+  font-weight: 700;
+}
+
+.folio-tree__toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 1.2rem;
+}
+
+.folio-badge {
+  position: relative;
+  display: inline-flex;
+}
+
+.folio-badge__chip {
+  border: 1px solid #c9c1b2;
+  border-radius: 999px;
+  background: #f7f1e6;
+  padding: 0.2rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.folio-badge__card {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 16rem;
+  max-width: 22rem;
+  padding: 0.75rem;
+  border: 1px solid #d9d0c1;
+  border-radius: 0.65rem;
+  background: #fffdf8;
+  box-shadow: 0 10px 30px rgb(40 28 16 / 10%);
+}
+
+.folio-badge__iri {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.folio-connections {
+  display: grid;
+  gap: 1rem;
+}
+
+.folio-connections ul,
+.folio-connections ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.folio-connections li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+}
+
+.folio-connections__property {
+  color: #8a4b2f;
+  font-weight: 650;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "folio-js",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TypeScript SDK and React UI pickers for FOLIO, the Federated Open Legal Information Ontology.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @folio-js/core build && pnpm --filter @folio-js/react build && pnpm --filter @folio-js/demo build",
+    "dev": "pnpm --filter @folio-js/demo dev",
+    "test": "pnpm --filter @folio-js/core test && pnpm --filter @folio-js/react test",
+    "typecheck": "pnpm --filter @folio-js/core typecheck && pnpm --filter @folio-js/core build && pnpm --filter @folio-js/react typecheck && pnpm --filter @folio-js/react build && pnpm --filter @folio-js/demo typecheck",
+    "generate:types": "pnpm --filter @folio-js/core generate:types",
+    "lint": "pnpm typecheck"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alea-institute/folio-js.git"
+  },
+  "homepage": "https://openlegalstandard.org",
+  "keywords": [
+    "folio",
+    "legal",
+    "ontology",
+    "taxonomy",
+    "typescript",
+    "react"
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
