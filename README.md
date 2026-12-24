@@ -126,7 +126,7 @@ pnpm build
 pnpm dev          # demo at http://127.0.0.1:5173
 ```
 
-The demo showcases a client intake form, semantic search, a language switcher, and a taxonomy explorer against the live public API.
+The demo is a developer playground against the live public API: client intake with semantic search, a taxonomy explorer, component examples, locale switching, and light/dark themes. Import `@folio-js/react/styles.css` for the default shadcn-style picker theme.
 
 ## Attribution
 

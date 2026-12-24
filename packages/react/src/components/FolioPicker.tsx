@@ -8,6 +8,7 @@ import {
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -64,7 +65,10 @@ export function FolioPicker({
   );
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [dropUp, setDropUp] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const controlRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const search = useFolioSearch({
     query,
@@ -91,6 +95,21 @@ export function FolioPicker({
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, []);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    const control = controlRef.current;
+    const list = listRef.current;
+    if (!control || !list) return;
+    const rect = control.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    const nextDropUp = spaceBelow < 220 && spaceAbove > spaceBelow;
+    setDropUp(nextDropUp);
+    if (typeof list.scrollIntoView === "function") {
+      list.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, [open, search.results.length, search.loading]);
+
   const active = search.results[activeIndex];
 
   function choose(concept: FolioClass) {
@@ -98,6 +117,10 @@ export function FolioPicker({
     setQuery(getLocalizedLabel(concept, resolvedLocale));
     setOpen(false);
     onSelect?.({ iri, concept: { ...concept, iri } });
+  }
+
+  function revertQuery() {
+    setQuery(value ? getLocalizedLabel(value, resolvedLocale) : "");
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -120,6 +143,7 @@ export function FolioPicker({
       choose(active.concept);
     } else if (event.key === "Escape") {
       setOpen(false);
+      revertQuery();
     } else if (event.key === "Home" && open) {
       event.preventDefault();
       setActiveIndex(0);
@@ -144,7 +168,7 @@ export function FolioPicker({
       className={["folio-picker", className].filter(Boolean).join(" ")}
       data-open={open ? "true" : "false"}
     >
-      <div className="folio-picker__control">
+      <div ref={controlRef} className="folio-picker__control">
         <input
           id={inputId}
           name={name}
@@ -153,6 +177,7 @@ export function FolioPicker({
           aria-autocomplete="list"
           aria-expanded={open}
           aria-controls={listId}
+          aria-busy={search.loading}
           aria-activedescendant={
             open && active ? `${listId}-option-${activeIndex}` : undefined
           }
@@ -168,7 +193,9 @@ export function FolioPicker({
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
         />
-        {value ? (
+        {search.loading ? (
+          <span className="folio-picker__spinner" aria-hidden="true" />
+        ) : value ? (
           <button
             type="button"
             className="folio-picker__clear"
@@ -181,42 +208,48 @@ export function FolioPicker({
             ×
           </button>
         ) : null}
+        {open ? (
+          <ul
+            ref={listRef}
+            id={listId}
+            className="folio-picker__list"
+            role="listbox"
+            data-placement={dropUp ? "top" : "bottom"}
+          >
+            {search.results.map((hit, index) => {
+              const label = getLocalizedLabel(hit.concept, resolvedLocale);
+              const synonyms = getConceptSynonyms(hit.concept).slice(0, 4);
+              return (
+                <li
+                  key={hit.concept.iri}
+                  id={`${listId}-option-${index}`}
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  className="folio-picker__option"
+                  data-active={index === activeIndex ? "true" : "false"}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    choose(hit.concept);
+                  }}
+                >
+                  <span className="folio-picker__label">{label}</span>
+                  {hit.concept.definition ? (
+                    <span className="folio-picker__definition">{hit.concept.definition}</span>
+                  ) : null}
+                  {synonyms.length > 0 ? (
+                    <span className="folio-picker__synonyms">{synonyms.join(" · ")}</span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
       </div>
       {semantic && search.expansions.length > 0 ? (
         <p className="folio-picker__expansions">
           Also searched: {search.expansions.join(", ")}
         </p>
-      ) : null}
-      {open ? (
-        <ul id={listId} className="folio-picker__list" role="listbox">
-          {search.results.map((hit, index) => {
-            const label = getLocalizedLabel(hit.concept, resolvedLocale);
-            const synonyms = getConceptSynonyms(hit.concept).slice(0, 4);
-            return (
-              <li
-                key={hit.concept.iri}
-                id={`${listId}-option-${index}`}
-                role="option"
-                aria-selected={index === activeIndex}
-                className="folio-picker__option"
-                data-active={index === activeIndex ? "true" : "false"}
-                onMouseEnter={() => setActiveIndex(index)}
-                onMouseDown={(event) => {
-                  event.preventDefault();
-                  choose(hit.concept);
-                }}
-              >
-                <span className="folio-picker__label">{label}</span>
-                {hit.concept.definition ? (
-                  <span className="folio-picker__definition">{hit.concept.definition}</span>
-                ) : null}
-                {synonyms.length > 0 ? (
-                  <span className="folio-picker__synonyms">{synonyms.join(" · ")}</span>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
       ) : null}
       <div className="folio-picker__status" role="status" aria-live="polite">
         {status}

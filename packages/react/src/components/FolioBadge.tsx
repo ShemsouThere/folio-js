@@ -4,7 +4,7 @@ import {
   type FolioLocale,
   type FolioTreePathSegment,
 } from "@folio-js/core";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useFolioClass } from "../hooks/useFolioClass.js";
 import { useFolioClient, useFolioLocale } from "../provider.js";
 
@@ -20,7 +20,9 @@ export function FolioBadge({ iri, locale, className }: FolioBadgeProps) {
   const { concept, loading, error } = useFolioClass(iri);
   const [path, setPath] = useState<FolioTreePathSegment[]>([]);
   const [open, setOpen] = useState(false);
+  const [alignEnd, setAlignEnd] = useState(false);
   const cardId = useId();
+  const cardRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,6 +44,17 @@ export function FolioBadge({ iri, locale, className }: FolioBadgeProps) {
       : iri;
   const synonyms = concept ? getConceptSynonyms(concept).slice(0, 6) : [];
 
+  useLayoutEffect(() => {
+    if (!open || !cardRef.current) {
+      setAlignEnd(false);
+      return;
+    }
+    const chip = cardRef.current.parentElement?.querySelector(".folio-badge__chip");
+    const chipRect = (chip ?? cardRef.current).getBoundingClientRect();
+    const cardWidth = cardRef.current.offsetWidth;
+    setAlignEnd(chipRect.left + cardWidth > window.innerWidth - 12);
+  }, [open, concept, path, synonyms.length]);
+
   return (
     <span
       className={["folio-badge", className].filter(Boolean).join(" ")}
@@ -59,7 +72,13 @@ export function FolioBadge({ iri, locale, className }: FolioBadgeProps) {
         {label}
       </button>
       {open ? (
-        <span id={cardId} role="tooltip" className="folio-badge__card">
+        <span
+          ref={cardRef}
+          id={cardId}
+          role="tooltip"
+          className="folio-badge__card"
+          data-align={alignEnd ? "end" : "start"}
+        >
           {error ? <span>{error.message}</span> : null}
           {concept?.definition ? (
             <span className="folio-badge__definition">{concept.definition}</span>
@@ -72,7 +91,15 @@ export function FolioBadge({ iri, locale, className }: FolioBadgeProps) {
               {path.map((segment) => segment.label).join(" / ")}
             </span>
           ) : null}
-          <span className="folio-badge__iri">{concept?.iri ?? iri}</span>
+          <span className="folio-badge__iri">
+            {(concept?.iri ?? iri).split("/").map((part, index, parts) => (
+              <span key={`${part}-${index}`}>
+                {index > 0 ? "/" : null}
+                {part}
+                {index < parts.length - 1 ? <wbr /> : null}
+              </span>
+            ))}
+          </span>
         </span>
       ) : null}
     </span>
