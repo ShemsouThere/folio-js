@@ -3,7 +3,7 @@
  * Refresh OpenAPI types from a live folio-api instance.
  *
  * Usage:
- *   pnpm --filter @folio-js/core generate:types
+ *   pnpm --filter @folio-ontology/core generate:types
  *   FOLIO_OPENAPI_URL=https://my-folio.example/openapi.json pnpm generate:types
  */
 import { mkdir, writeFile } from "node:fs/promises";

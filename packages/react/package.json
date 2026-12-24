@@ -1,11 +1,11 @@
 {
-  "name": "@folio-js/react",
+  "name": "@folio-ontology/react",
   "version": "0.1.0",
   "description": "Headless React hooks and accessible FOLIO concept pickers.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -28,15 +28,16 @@
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
-    "@folio-js/core": "workspace:*",
+    "@folio-ontology/core": "workspace:^",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@folio-js/core": "workspace:*",
+    "@folio-ontology/core": "workspace:*",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.5.2",
@@ -55,8 +56,22 @@
   },
   "keywords": [
     "folio",
-    "react",
-    "picker",
-    "legal"
-  ]
+    "legal-ontology",
+    "open-legal-standard",
+    "legal-tech",
+    "typescript",
+    "react"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alea-institute/folio-js.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://openlegalstandard.org",
+  "bugs": {
+    "url": "https://github.com/alea-institute/folio-js/issues"
+  }
 }

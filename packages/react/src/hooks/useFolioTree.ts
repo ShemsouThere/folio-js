@@ -1,4 +1,4 @@
-import type { FolioTreeJsNode, FolioTreePathSegment } from "@folio-js/core";
+import type { FolioTreeJsNode, FolioTreePathSegment } from "@folio-ontology/core";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useFolioClient } from "../provider.js";
 

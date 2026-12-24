@@ -9,5 +9,5 @@ export default defineConfig({
   splitting: false,
   treeshake: true,
   target: "es2022",
-  external: ["react", "react-dom", "react/jsx-runtime", "@folio-js/core"],
+  external: ["react", "react-dom", "react/jsx-runtime", "@folio-ontology/core"],
 });

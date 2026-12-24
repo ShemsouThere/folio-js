@@ -22,8 +22,8 @@ That script downloads `https://folio.openlegalstandard.org/openapi.json` (overri
 
 ## Guidelines
 
-- Keep `@folio-js/core` free of runtime dependencies.
-- Keep `@folio-js/react` usable without the default CSS file.
+- Keep `@folio-ontology/core` free of runtime dependencies.
+- Keep `@folio-ontology/react` usable without the default CSS file.
 - Prefer canonical FOLIO IRIs in public APIs and examples.
 - Add or update tests for client methods, hooks, and components.
 - Do not commit API keys. The public FOLIO API does not require one.

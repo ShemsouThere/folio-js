@@ -32,8 +32,8 @@ Recommended wiring:
 
 import { useForm } from "@tanstack/react-form";
 import { z } from "zod";
-import { folioIriSchema } from "@folio-js/core/zod";
-import { FolioPicker } from "@folio-js/react";
+import { folioIriSchema } from "@folio-ontology/core/zod";
+import { FolioPicker } from "@folio-ontology/react";
 
 const schema = z.object({
   documentType: folioIriSchema("Choose a FOLIO document type"),

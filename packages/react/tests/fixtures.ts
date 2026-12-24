@@ -1,4 +1,4 @@
-import type { FolioClass } from "@folio-js/core";
+import type { FolioClass } from "@folio-ontology/core";
 
 export const lessor: FolioClass = {
   iri: "https://folio.openlegalstandard.org/R8pNPutX0TN6DlEqkyZuxSw",

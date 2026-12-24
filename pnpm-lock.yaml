@@ -10,10 +10,10 @@ importers:
 
   apps/demo:
     dependencies:
-      '@folio-js/core':
+      '@folio-ontology/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@folio-js/react':
+      '@folio-ontology/react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -62,7 +62,7 @@ importers:
 
   packages/react:
     devDependencies:
-      '@folio-js/core':
+      '@folio-ontology/core':
         specifier: workspace:*
         version: link:../core
       '@testing-library/jest-dom':

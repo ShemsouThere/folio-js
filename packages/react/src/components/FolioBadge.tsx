@@ -3,7 +3,7 @@ import {
   getLocalizedLabel,
   type FolioLocale,
   type FolioTreePathSegment,
-} from "@folio-js/core";
+} from "@folio-ontology/core";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useFolioClass } from "../hooks/useFolioClass.js";
 import { useFolioClient, useFolioLocale } from "../provider.js";

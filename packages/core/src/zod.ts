@@ -1,5 +1,5 @@
 /**
- * Optional Zod helpers. Import from `@folio-js/core/zod`.
+ * Optional Zod helpers. Import from `@folio-ontology/core/zod`.
  * `zod` is an optional peer dependency and is not required by the core SDK.
  */
 import { z } from "zod";

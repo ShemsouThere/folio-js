@@ -1,7 +1,7 @@
 import type {
   FolioConnection,
   FolioEntityGraph,
-} from "@folio-js/core";
+} from "@folio-ontology/core";
 import { useEffect, useState } from "react";
 import { useFolioClient } from "../provider.js";
 

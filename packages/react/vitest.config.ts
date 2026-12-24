@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@folio-js/core": resolve(__dirname, "../core/src/index.ts"),
+      "@folio-ontology/core": resolve(__dirname, "../core/src/index.ts"),
     },
   },
   test: {

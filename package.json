@@ -9,11 +9,11 @@
     "node": ">=18.18.0"
   },
   "scripts": {
-    "build": "pnpm --filter @folio-js/core build && pnpm --filter @folio-js/react build && pnpm --filter @folio-js/demo build",
-    "dev": "pnpm --filter @folio-js/demo dev",
-    "test": "pnpm --filter @folio-js/core test && pnpm --filter @folio-js/react test",
-    "typecheck": "pnpm --filter @folio-js/core typecheck && pnpm --filter @folio-js/core build && pnpm --filter @folio-js/react typecheck && pnpm --filter @folio-js/react build && pnpm --filter @folio-js/demo typecheck",
-    "generate:types": "pnpm --filter @folio-js/core generate:types",
+    "build": "pnpm --filter @folio-ontology/core build && pnpm --filter @folio-ontology/react build && pnpm --filter @folio-ontology/demo build",
+    "dev": "pnpm --filter @folio-ontology/demo dev",
+    "test": "pnpm --filter @folio-ontology/core test && pnpm --filter @folio-ontology/react test",
+    "typecheck": "pnpm --filter @folio-ontology/core typecheck && pnpm --filter @folio-ontology/core build && pnpm --filter @folio-ontology/react typecheck && pnpm --filter @folio-ontology/react build && pnpm --filter @folio-ontology/demo typecheck",
+    "generate:types": "pnpm --filter @folio-ontology/core generate:types",
     "lint": "pnpm typecheck"
   },
   "repository": {

@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { FolioProvider } from "@folio-js/react";
-import { LocalStorageCache } from "@folio-js/core";
-import "@folio-js/react/styles.css";
+import { FolioProvider } from "@folio-ontology/react";
+import { LocalStorageCache } from "@folio-ontology/core";
+import "@folio-ontology/react/styles.css";
 import { App } from "./App";
 import "./styles.css";
 

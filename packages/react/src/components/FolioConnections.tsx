@@ -1,4 +1,4 @@
-import type { FolioEntityGraphAncestors } from "@folio-js/core";
+import type { FolioEntityGraphAncestors } from "@folio-ontology/core";
 import { useFolioConnections } from "../hooks/useFolioConnections.js";
 
 export interface FolioConnectionsProps {

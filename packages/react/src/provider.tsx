@@ -3,7 +3,7 @@ import {
   type FolioCache,
   type FolioClient,
   type FolioLocale,
-} from "@folio-js/core";
+} from "@folio-ontology/core";
 import {
   createContext,
   useContext,

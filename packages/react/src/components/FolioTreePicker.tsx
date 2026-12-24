@@ -1,4 +1,4 @@
-import { getLocalizedLabel, toFolioIri, type FolioClass, type FolioLocale } from "@folio-js/core";
+import { getLocalizedLabel, toFolioIri, type FolioClass, type FolioLocale } from "@folio-ontology/core";
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { useFolioTree, type FolioTreeItem } from "../hooks/useFolioTree.js";
 import { useFolioClient, useFolioLocale } from "../provider.js";

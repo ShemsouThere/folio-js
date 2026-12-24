@@ -4,7 +4,7 @@ import {
   toFolioIri,
   type FolioClass,
   type FolioLocale,
-} from "@folio-js/core";
+} from "@folio-ontology/core";
 import {
   useEffect,
   useId,

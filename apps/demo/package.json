@@ -1,5 +1,5 @@
 {
-  "name": "@folio-js/demo",
+  "name": "@folio-ontology/demo",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@folio-js/core": "workspace:*",
-    "@folio-js/react": "workspace:*",
+    "@folio-ontology/core": "workspace:*",
+    "@folio-ontology/react": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

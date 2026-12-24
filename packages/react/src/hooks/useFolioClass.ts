@@ -1,4 +1,4 @@
-import type { FolioClass } from "@folio-js/core";
+import type { FolioClass } from "@folio-ontology/core";
 import { useEffect, useState } from "react";
 import { useFolioClient } from "../provider.js";
 

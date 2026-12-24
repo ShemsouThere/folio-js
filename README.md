@@ -10,12 +10,12 @@ FOLIO solves that with universal IRIs. The ontology covers **18,000+ legal conce
 
 ## Two layers
 
-### 1. `@folio-js/core` — the data engine
+### 1. `@folio-ontology/core` — the data engine
 
 A zero-runtime-dependency TypeScript SDK. No UI. It wraps the public FOLIO REST API with `fetch()`, so it runs in browsers, Node, Bun, Deno, and edge runtimes.
 
 ```ts
-import { FolioClient, getLocalizedLabel } from "@folio-js/core";
+import { FolioClient, getLocalizedLabel } from "@folio-ontology/core";
 
 const folio = new FolioClient(); // https://folio.openlegalstandard.org
 
@@ -33,13 +33,13 @@ Point the client at a self-hosted `folio-api` instance with `baseUrl`:
 const folio = new FolioClient({ baseUrl: "https://folio.example.com" });
 ```
 
-### 2. `@folio-js/react` — drop-in pickers and headless hooks
+### 2. `@folio-ontology/react` — drop-in pickers and headless hooks
 
 Accessible, keyboard-navigable components that stay unstyled by default, plus hooks for Tailwind, shadcn/ui, or a custom design system.
 
 ```tsx
-import { FolioProvider, FolioPicker } from "@folio-js/react";
-import "@folio-js/react/styles.css"; // optional default theme
+import { FolioProvider, FolioPicker } from "@folio-ontology/react";
+import "@folio-ontology/react/styles.css"; // optional default theme
 
 export function IntakeField() {
   return (
@@ -73,14 +73,14 @@ Headless hooks: `useFolioSearch`, `useFolioClass`, `useFolioTree`, `useFolioConn
 - **Plain-English semantic intake.** `<FolioPicker semantic />` and `searchExpanded()` wrap `/search/llm/expanded` and the branch LLM endpoints, so a visitor can type “my landlord kept my security deposit” and land on FOLIO concepts such as Security Deposit or Landlord Tenant Law.
 - **Multilingual labels out of the box.** `getLocalizedLabel(concept, locale)` reads FOLIO’s `translations` map (`en-us`, `fr-fr`, `es-es`, `de-de`, `pt-br`, `ja-jp`, `zh-cn`, and more) and falls back to `preferred_label` / `label`. The IRI never changes.
 - **Headless and Tailwind / shadcn-ready.** Use the hooks and unstyled components, or import the optional default CSS.
-- **Forms.** Documented React Hook Form and TanStack Form examples, with Zod validation via `@folio-js/core/zod`. Zod stays an optional peer dependency.
+- **Forms.** Documented React Hook Form and TanStack Form examples, with Zod validation via `@folio-ontology/core/zod`. Zod stays an optional peer dependency.
 - **Caching.** `MemoryCache` is the default. Browser apps can pass `LocalStorageCache` or `IndexedDBCache` for repeat-visit speed.
 
 ## Installation
 
 ```bash
-pnpm add @folio-js/core
-pnpm add @folio-js/react react react-dom
+pnpm add @folio-ontology/core
+pnpm add @folio-ontology/react react react-dom
 # optional
 pnpm add zod
 ```
@@ -90,7 +90,7 @@ The public API at [https://folio.openlegalstandard.org](https://folio.openlegals
 ## Quickstart
 
 ```ts
-import { FolioClient } from "@folio-js/core";
+import { FolioClient } from "@folio-ontology/core";
 
 const folio = new FolioClient();
 
@@ -113,8 +113,8 @@ pnpm generate:types
 This repository is a pnpm workspace:
 
 ```
-packages/core    @folio-js/core
-packages/react   @folio-js/react
+packages/core    @folio-ontology/core
+packages/react   @folio-ontology/react
 apps/demo        Vite playground
 ```
 
@@ -126,7 +126,7 @@ pnpm build
 pnpm dev          # demo at http://127.0.0.1:5173
 ```
 
-The demo is a developer playground against the live public API: client intake with semantic search, a taxonomy explorer, component examples, locale switching, and light/dark themes. Import `@folio-js/react/styles.css` for the default shadcn-style picker theme.
+The demo is a developer playground against the live public API: client intake with semantic search, a taxonomy explorer, component examples, locale switching, and light/dark themes. Import `@folio-ontology/react/styles.css` for the default shadcn-style picker theme.
 
 ## Attribution
 
@@ -135,6 +135,10 @@ FOLIO ontology content — labels, definitions, translations, and related data �
 If your product displays FOLIO concepts, keep that attribution. See [NOTICES.md](./NOTICES.md).
 
 `folio-js` source code is MIT licensed. See [LICENSE](./LICENSE).
+
+## Release
+
+Owner steps for GitHub, npm, and community sharing are in [RELEASE.md](./RELEASE.md).
 
 ## Contributing
 

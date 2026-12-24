@@ -1,4 +1,4 @@
-import type { FolioClass, FolioSearchHit } from "@folio-js/core";
+import type { FolioClass, FolioSearchHit } from "@folio-ontology/core";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFolioClient } from "../provider.js";
 

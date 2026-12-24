@@ -4,7 +4,7 @@ import {
   normalizeFolioId,
   type FolioClass,
   type FolioLocale,
-} from "@folio-js/core";
+} from "@folio-ontology/core";
 import {
   FolioBadge,
   FolioConnections,
@@ -12,7 +12,7 @@ import {
   FolioTreePicker,
   useFolioClass,
   useFolioLocale,
-} from "@folio-js/react";
+} from "@folio-ontology/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 type Tab = "intake" | "explorer" | "components";
@@ -49,14 +49,14 @@ const SAMPLE_IRIS = [
   "https://folio.openlegalstandard.org/RBjYepK2dGo0eMf20eWQmI3",
 ];
 
-const INSTALL_COMMAND = "pnpm add @folio-js/core @folio-js/react";
+const INSTALL_COMMAND = "pnpm add @folio-ontology/core @folio-ontology/react";
 const SEMANTIC_EXAMPLE = "my landlord kept my security deposit";
 
 const RHF_EXAMPLE = `import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { folioIriSchema } from "@folio-js/core/zod";
-import { FolioPicker } from "@folio-js/react";
+import { folioIriSchema } from "@folio-ontology/core/zod";
+import { FolioPicker } from "@folio-ontology/react";
 
 const schema = z.object({
   areaOfLaw: folioIriSchema("Choose a FOLIO area of law"),
@@ -182,8 +182,8 @@ export function App() {
   }, [locale, selection, semantic]);
 
   const jsonPayload = JSON.stringify(output, null, 2);
-  const reactSnippet = `import { FolioProvider, FolioPicker } from "@folio-js/react";
-import "@folio-js/react/styles.css";
+  const reactSnippet = `import { FolioProvider, FolioPicker } from "@folio-ontology/react";
+import "@folio-ontology/react/styles.css";
 
 export function AreaOfLawField() {
   return (

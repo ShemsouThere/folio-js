@@ -26,7 +26,7 @@ export function ReactHookFormExample() {
       />
       <p>
         Store the canonical IRI, then validate it with{" "}
-        <code>folioIriSchema()</code> from <code>@folio-js/core/zod</code>.
+        <code>folioIriSchema()</code> from <code>@folio-ontology/core/zod</code>.
       </p>
     </form>
   );
@@ -38,8 +38,8 @@ Recommended wiring:
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { folioIriSchema } from "@folio-js/core/zod";
-import { FolioPicker } from "@folio-js/react";
+import { folioIriSchema } from "@folio-ontology/core/zod";
+import { FolioPicker } from "@folio-ontology/react";
 
 const schema = z.object({
   areaOfLaw: folioIriSchema("Choose a FOLIO area of law"),
