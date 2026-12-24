@@ -67,11 +67,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/alea-institute/folio-js.git",
+    "url": "https://github.com/ShemsouThere/folio-js.git",
     "directory": "packages/react"
   },
-  "homepage": "https://openlegalstandard.org",
+  "homepage": "https://github.com/ShemsouThere/folio-js",
   "bugs": {
-    "url": "https://github.com/alea-institute/folio-js/issues"
+    "url": "https://github.com/ShemsouThere/folio-js/issues"
   }
 }

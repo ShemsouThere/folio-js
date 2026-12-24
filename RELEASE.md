@@ -6,18 +6,16 @@ Do not publish until `pnpm install`, `pnpm typecheck`, `pnpm test`, and `pnpm bu
 
 ## 1. Push the repository to GitHub
 
-Create an empty GitHub repository, then from a clone of this project:
+The public GitHub repository is [https://github.com/ShemsouThere/folio-js](https://github.com/ShemsouThere/folio-js). From a clone of this project:
 
 ```bash
 git checkout main
 git pull origin main
-git remote add github https://github.com/<owner>/folio-js.git
+git remote add github https://github.com/ShemsouThere/folio-js.git
 git push -u github main
 ```
 
-Replace `<owner>` with the GitHub user or organization that will own the repository. If `github` is already a remote, use `git remote set-url github https://github.com/<owner>/folio-js.git` instead of `git remote add`.
-
-If the GitHub URL differs from the `repository` field in the package manifests, update those fields before publishing.
+If `github` is already a remote, use `git remote set-url github https://github.com/ShemsouThere/folio-js.git` instead of `git remote add`. File bugs at [https://github.com/ShemsouThere/folio-js/issues](https://github.com/ShemsouThere/folio-js/issues).
 
 ## 2. Create the npm scope and publish
 
@@ -45,7 +43,7 @@ Each tarball should include `dist` JavaScript, `.d.ts` types, `README.md`, and `
 
 After the GitHub repository and npm packages are public:
 
-- Point people to the GitHub repository and the npm packages `@folio-ontology/core` and `@folio-ontology/react`.
+- Point people to [https://github.com/ShemsouThere/folio-js](https://github.com/ShemsouThere/folio-js) and the npm packages `@folio-ontology/core` and `@folio-ontology/react`.
 - Keep the FOLIO / ALEA Institute attribution in [NOTICES.md](./NOTICES.md). Ontology content remains CC BY 4.0.
 - Mention the companion projects [`folio-python`](https://github.com/alea-institute/folio-python), [`folio-api`](https://github.com/alea-institute/folio-api), and [`folio-mcp`](https://github.com/alea-institute/folio-mcp).
 - Invite ALEA Institute and the FOLIO community to review the SDK so it can sit alongside those official tools.

@@ -8,6 +8,8 @@ FOLIO solves that with universal IRIs. The ontology covers **18,000+ legal conce
 
 `folio-js` brings FOLIO to the JavaScript and TypeScript ecosystem, alongside [`folio-python`](https://github.com/alea-institute/folio-python), [`folio-api`](https://github.com/alea-institute/folio-api), and [`folio-mcp`](https://github.com/alea-institute/folio-mcp).
 
+Source: [https://github.com/ShemsouThere/folio-js](https://github.com/ShemsouThere/folio-js) · Issues: [https://github.com/ShemsouThere/folio-js/issues](https://github.com/ShemsouThere/folio-js/issues)
+
 ## Two layers
 
 ### 1. `@folio-ontology/core` — the data engine
@@ -142,6 +144,6 @@ Owner steps for GitHub, npm, and community sharing are in [RELEASE.md](./RELEASE
 
 ## Contributing
 
-Issues and pull requests are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a change.
+Issues and pull requests are welcome at [https://github.com/ShemsouThere/folio-js/issues](https://github.com/ShemsouThere/folio-js/issues). Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a change.
 
 This project is a community TypeScript / React client intended to sit with the official FOLIO tools. It is designed so ALEA Institute and the FOLIO community can recognize it alongside `folio-python`, `folio-api`, and `folio-mcp`.
